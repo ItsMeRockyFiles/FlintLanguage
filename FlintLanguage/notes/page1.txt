@@ -1,0 +1,35 @@
+﻿**GRAMMER RULES**
+
+breakfast  → protein "with" breakfast "on the side" ;
+breakfast  → protein ;
+breakfast  → bread ;
+
+protein    → crispiness "crispy" "bacon" ;
+protein    → "sausage" ;
+protein    → cooked "eggs" ;
+
+crispiness → "really" ;
+crispiness → "really" crispiness ;
+
+cooked     → "scrambled" ;
+cooked     → "poached" ;
+cooked     → "fried" ;
+
+bread      → "toast" ;
+bread      → "biscuits" ;
+bread      → "English muffin" ;
+
+We can use this grammar to generate random breakfasts.
+By age-old convention, the game starts with the first rule in the grammar, here breakfast.
+There are three productions for that, and we randomly pick the first one. Our resulting string looks like:
+
+protein "with" breakfast "on the side"
+
+We need to expand that first nonterminal, *protein*, so we pick a production for that. Let’s pick:
+
+protein → cooked "eggs" ;
+Next, we need a production for *cooked* , and so we pick "poached". That’s a terminal, so we add that. Now our string looks like:
+
+"poached" "eggs" "with" breakfast "on the side"
+
+The next non-terminal is *breakfast* again. The first breakfast production we chose recursively refers back to the breakfast rule. Recursion in the grammar is a good sign that the language being defined is context-free instead of regular. In particular, recursion where the recursive nonterminal has productions on both sides implies that the language is not regular.
